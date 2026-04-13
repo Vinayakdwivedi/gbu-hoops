@@ -1,5 +1,5 @@
 import { getNotifications } from '@/lib/api'
-import { SectionHead, Badge } from '@/components/ui'
+import { SectionHead, Badge } from '@/components/UI'
 
 export const revalidate = 30
 

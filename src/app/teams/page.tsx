@@ -1,5 +1,5 @@
 import { getTeams } from '@/lib/api'
-import { SectionHead } from '@/components/ui'
+import { SectionHead } from '@/components/UI'
 import Link from 'next/link'
 // import Image from 'next/image' // Uncomment if you switch to Next Image later
 

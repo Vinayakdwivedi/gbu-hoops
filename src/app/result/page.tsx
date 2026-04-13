@@ -1,5 +1,5 @@
 import { getResults } from '@/lib/api'
-import { SectionHead } from '@/components/ui'
+import { SectionHead } from '@/components/UI'
 
 export const revalidate = 60
 

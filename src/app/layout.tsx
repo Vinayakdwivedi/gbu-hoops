@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import { getHomeData } from '@/lib/api'
-import { PinnedBanner } from '@/components/ui'
+import { PinnedBanner } from '@/components/UI'
 
 export const metadata: Metadata = {
   title: 'GBU Hoops — Basketball Tournament',

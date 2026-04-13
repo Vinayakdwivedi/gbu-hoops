@@ -1,5 +1,5 @@
 import { getHomeData } from '@/lib/api'
-import { SectionHead, StatBox, Badge } from '@/components/ui'
+import { SectionHead, StatBox, Badge } from '@/components/UI'
 import Link from 'next/link'
 
 export const revalidate = 30

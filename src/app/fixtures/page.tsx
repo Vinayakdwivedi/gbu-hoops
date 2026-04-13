@@ -1,5 +1,5 @@
 import { getFixtures } from '@/lib/api'
-import { SectionHead, MatchRow } from '@/components/ui'
+import { SectionHead, MatchRow } from '@/components/UI'
 import { Match } from '@/types'
 import Link from 'next/link'
 

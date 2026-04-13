@@ -1,5 +1,5 @@
 import { getGallery } from '@/lib/api'
-import { SectionHead } from '@/components/ui'
+import { SectionHead } from '@/components/UI'
 import Link from 'next/link'
 
 export const revalidate = 300
