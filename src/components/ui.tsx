@@ -129,62 +129,67 @@ export function MatchRow({ match }: { match: Match }) {
 
   return (
     <div
-      className="rounded-lg px-5 py-4 grid items-center gap-3 transition-all"
+      className="rounded-lg px-4 md:px-5 py-4 flex flex-col md:grid md:grid-cols-[1fr_130px_1fr_90px_80px] md:items-center gap-4 md:gap-3 transition-all"
       style={{
-        gridTemplateColumns: '1fr 130px 1fr 90px 80px',
         background: 'var(--bg2)',
         border: `1px solid ${isLive ? 'rgba(34,197,94,0.35)' : 'var(--border)'}`,
         transition: 'border-color 0.15s',
       }}
     >
-      {/* Team A */}
-      <div>
-        <div style={{ fontFamily: 'var(--font-head)', fontSize: 17, fontWeight: 800 }}>
-          {match.team_a.name}
+      {/* Top half for Mobile (Teams & Score), unwrapped on Desktop */}
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 md:contents">
+        {/* Team A */}
+        <div className="min-w-0">
+          <div className="truncate" title={match.team_a.name} style={{ fontFamily: 'var(--font-head)', fontSize: 'clamp(14px, 4.5vw, 17px)', fontWeight: 800 }}>
+            {match.team_a.name}
+          </div>
+          {match.team_a.group && (
+            <div className="truncate" style={{ fontFamily: 'var(--font-head)', fontSize: 10, fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', color: 'var(--muted)' }}>
+              Group {match.team_a.group}
+            </div>
+          )}
         </div>
-        {match.team_a.group && (
-          <div style={{ fontFamily: 'var(--font-head)', fontSize: 11, fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--muted)' }}>
-            Group {match.team_a.group}
-          </div>
-        )}
-      </div>
 
-      {/* Score / Time */}
-      <div className="text-center">
-        {match.status === 'scheduled' ? (
-          <div style={{ fontFamily: 'var(--font-head)', color: 'var(--muted)', fontSize: 13, fontWeight: 700, lineHeight: 1.4, textTransform: 'uppercase' }}>
-            <div style={{ color: 'var(--white)', fontSize: 14 }}>{dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}</div>
-            <div>{dt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</div>
-          </div>
-        ) : (
-          <div style={{ fontFamily: 'var(--font-head)', fontSize: 26, fontWeight: 900, color: isLive ? 'var(--live)' : 'var(--white)', letterSpacing: -0.5 }}>
-            {match.score_a} — {match.score_b}
-          </div>
-        )}
-      </div>
-
-      {/* Team B */}
-      <div className="text-right">
-        <div style={{ fontFamily: 'var(--font-head)', fontSize: 17, fontWeight: 800 }}>
-          {match.team_b.name}
+        {/* Score / Time */}
+        <div className="text-center px-2 md:px-0">
+          {match.status === 'scheduled' ? (
+            <div style={{ fontFamily: 'var(--font-head)', color: 'var(--muted)', fontSize: 13, fontWeight: 700, lineHeight: 1.4, textTransform: 'uppercase' }}>
+              <div style={{ color: 'var(--white)', fontSize: 14 }}>{dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}</div>
+              <div>{dt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</div>
+            </div>
+          ) : (
+            <div style={{ fontFamily: 'var(--font-head)', fontSize: 26, fontWeight: 900, color: isLive ? 'var(--live)' : 'var(--white)', letterSpacing: -0.5 }}>
+              {match.score_a} <span style={{color: 'var(--muted)', margin: '0 2px'}}>—</span> {match.score_b}
+            </div>
+          )}
         </div>
-        {match.team_b.group && (
-          <div style={{ fontFamily: 'var(--font-head)', fontSize: 11, fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--muted)', textAlign: 'right' }}>
-            Group {match.team_b.group}
+
+        {/* Team B */}
+        <div className="min-w-0 text-right">
+          <div className="truncate" title={match.team_b.name} style={{ fontFamily: 'var(--font-head)', fontSize: 'clamp(14px, 4.5vw, 17px)', fontWeight: 800 }}>
+            {match.team_b.name}
           </div>
-        )}
+          {match.team_b.group && (
+            <div className="truncate" style={{ fontFamily: 'var(--font-head)', fontSize: 10, fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', color: 'var(--muted)' }}>
+              Group {match.team_b.group}
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* Venue */}
-      <div style={{ fontFamily: 'var(--font-head)', fontSize: 11, fontWeight: 600, letterSpacing: '0.5px', color: 'var(--muted)', textTransform: 'uppercase' }}>
-        {match.venue ? `📍 ${match.venue}` : ''}
-      </div>
+      {/* Bottom half for Mobile (Venue & Status), unwrapped on Desktop */}
+      <div className="flex justify-between items-center pt-3 border-t border-[rgba(255,255,255,0.05)] md:pt-0 md:border-none md:contents">
+        {/* Venue */}
+        <div style={{ fontFamily: 'var(--font-head)', fontSize: 11, fontWeight: 600, letterSpacing: '0.5px', color: 'var(--muted)', textTransform: 'uppercase' }}>
+          {match.venue ? `📍 ${match.venue}` : ''}
+        </div>
 
-      {/* Status */}
-      <div>
-        {isLive && <Badge variant="live">Live</Badge>}
-        {match.status === 'scheduled' && <Badge variant="scheduled">Soon</Badge>}
-        {isDone && <Badge variant="done">Done</Badge>}
+        {/* Status */}
+        <div className="md:text-right">
+          {isLive && <Badge variant="live">Live</Badge>}
+          {match.status === 'scheduled' && <Badge variant="scheduled">Soon</Badge>}
+          {isDone && <Badge variant="done">Done</Badge>}
+        </div>
       </div>
     </div>
   )

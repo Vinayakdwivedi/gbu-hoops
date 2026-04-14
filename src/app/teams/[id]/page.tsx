@@ -60,20 +60,20 @@ export default async function TeamDetailPage({ params }: Props) {
         </div>
       </div>
 
-      <div className="grid gap-6" style={{ gridTemplateColumns: '1fr 1fr' }}>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
         {/* Roster */}
-        <div>
+        <div className="min-w-0">
           <div className="flex items-baseline gap-3 mb-7">
             <h2 style={{ fontFamily: 'var(--font-head)', fontSize: 28, fontWeight: 900, textTransform: 'uppercase', lineHeight: 1 }}>
               Team <span style={{ color: 'var(--orange)' }}>Roster</span>
             </h2>
           </div>
-          <div className="rounded-xl overflow-hidden" style={{ border: '1px solid var(--border)' }}>
+          <div className="rounded-xl overflow-x-auto" style={{ border: '1px solid var(--border)' }}>
             {team.players.length === 0 ? (
               <div className="p-8 text-center" style={{ color: 'var(--muted)', fontFamily: 'var(--font-head)', fontSize: 13, fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase' }}>No players listed.</div>
             ) : (
-              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 320 }}>
                 <thead>
                   <tr style={{ background: 'var(--bg3)', borderBottom: '1px solid var(--border)' }}>
                     {['#', 'Name', 'Position'].map(h => (
@@ -104,7 +104,7 @@ export default async function TeamDetailPage({ params }: Props) {
         </div>
 
         {/* Match History */}
-        <div>
+        <div className="min-w-0">
           <div className="flex items-baseline gap-3 mb-7">
             <h2 style={{ fontFamily: 'var(--font-head)', fontSize: 28, fontWeight: 900, textTransform: 'uppercase', lineHeight: 1 }}>
               Match <span style={{ color: 'var(--orange)' }}>History</span>
@@ -118,16 +118,27 @@ export default async function TeamDetailPage({ params }: Props) {
                 const winA = m.winner_id === m.team_a.id
                 const winB = m.winner_id === m.team_b.id
                 return (
-                  <div key={m.id} className="grid items-center gap-3 px-5 py-4"
-                    style={{ gridTemplateColumns: '1fr auto 1fr auto', borderBottom: i < matches.length - 1 ? '1px solid var(--border)' : 'none', background: 'var(--bg2)' }}>
-                    <div style={{ fontFamily: 'var(--font-head)', fontSize: 15, fontWeight: 700, color: winA ? 'var(--orange)' : 'var(--white)' }}>{m.team_a.name}</div>
-                    <div style={{ fontFamily: 'var(--font-head)', fontSize: 18, fontWeight: 900, textAlign: 'center' }}>
+                  <div key={m.id} className="grid items-center gap-2 md:gap-3 px-4 py-4"
+                    style={{ gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr)', borderBottom: i < matches.length - 1 ? '1px solid var(--border)' : 'none', background: 'var(--bg2)' }}>
+                    {/* Team A */}
+                    <div className="min-w-0">
+                      <div className="truncate" style={{ fontFamily: 'var(--font-head)', fontSize: 'clamp(14px, 4vw, 15px)', fontWeight: 700, color: winA ? 'var(--orange)' : 'var(--white)' }}>
+                        {m.team_a.name}
+                      </div>
+                    </div>
+                    {/* Score */}
+                    <div style={{ fontFamily: 'var(--font-head)', fontSize: 'clamp(15px, 4vw, 18px)', fontWeight: 900, textAlign: 'center', padding: '0 4px' }}>
                       {m.status === 'scheduled' ? <span style={{ color: 'var(--muted)', fontSize: 13 }}>vs</span> : `${m.score_a} — ${m.score_b}`}
                     </div>
-                    <div style={{ fontFamily: 'var(--font-head)', fontSize: 15, fontWeight: 700, textAlign: 'right', color: winB ? 'var(--orange)' : 'var(--white)' }}>{m.team_b.name}</div>
-                    <div style={{ fontFamily: 'var(--font-head)', fontSize: 10, fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--muted)', textAlign: 'right', lineHeight: 1.5 }}>
-                      {m.round_display}<br/>
-                      <span style={{ color: 'var(--muted2)' }}>{new Date(m.scheduled_datetime).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}</span>
+                    {/* Team B */}
+                    <div className="min-w-0 text-right">
+                      <div className="truncate" style={{ fontFamily: 'var(--font-head)', fontSize: 'clamp(14px, 4vw, 15px)', fontWeight: 700, color: winB ? 'var(--orange)' : 'var(--white)' }}>
+                        {m.team_b.name}
+                      </div>
+                    </div>
+                    {/* Metadata line (spans all 3 cols on mobile if placed here, or we do a flex column wrap) */}
+                    <div className="col-span-3 text-center mt-2 border-t border-[rgba(255,255,255,0.05)] pt-2" style={{ fontFamily: 'var(--font-head)', fontSize: 10, fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--muted)', lineHeight: 1.5 }}>
+                      {m.round_display} <span style={{ margin: '0 6px' }}>·</span> <span style={{ color: 'var(--muted2)' }}>{new Date(m.scheduled_datetime).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}</span>
                     </div>
                   </div>
                 )

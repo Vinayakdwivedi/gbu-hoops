@@ -2,32 +2,27 @@ import type { Metadata } from 'next'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import { getHomeData } from '@/lib/api'
-import { PinnedBanner } from '@/components/UI'
 
 export const metadata: Metadata = {
-  title: 'GBU Hoops — Basketball Tournament',
+  title: "Ball O'Roma — GBU Basketball Tournament",
   description: 'Live scores, fixtures, results and gallery for GBU Basketball Tournament',
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  // Fetch minimal data for layout-level components (live badge + pinned banner)
   let hasLive = false
-  let pinned = null
   try {
     const data = await getHomeData()
     hasLive = !!data.live_match
-    pinned  = data.pinned_notification
   } catch {}
 
   return (
     <html lang="en">
       <body>
         <Navbar hasLive={hasLive} />
-        {pinned && <PinnedBanner title={pinned.title} body={pinned.body} />}
         <main>{children}</main>
         <footer
           style={{
-            borderTop: '1px solid var(--border)',
+            borderTop: '1px solid rgba(255,255,255,0.06)',
             padding: '28px 24px',
             textAlign: 'center',
             fontFamily: 'var(--font-head)',
@@ -38,7 +33,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             color: 'var(--muted)',
           }}
         >
-          GBU Basketball Tournament &nbsp;·&nbsp; Gautam Buddha University &nbsp;·&nbsp; All rights reserved
+          Ball O&apos;Roma &nbsp;·&nbsp; Gautam Buddha University &nbsp;·&nbsp; Made with ♥ by Vinayak
         </footer>
       </body>
     </html>

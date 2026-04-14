@@ -40,6 +40,7 @@ export interface Notification {
   id: number
   title: string
   body: string
+  message?: string
   is_pinned: boolean
   target: string
   target_display: string

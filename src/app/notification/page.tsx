@@ -1,10 +1,11 @@
 import { getNotifications } from '@/lib/api'
 import { SectionHead, Badge } from '@/components/UI'
+import type { Notification } from '@/types'
 
 export const revalidate = 30
 
 export default async function NotificationsPage() {
-  let notifications
+  let notifications: Notification[] = []
   try {
     notifications = await getNotifications()
   } catch {

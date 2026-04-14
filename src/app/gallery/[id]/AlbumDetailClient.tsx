@@ -15,7 +15,13 @@ export default function AlbumDetailClient({ album }: { album: Album }) {
     return () => window.removeEventListener('keydown', handler)
   }, [lightbox])
 
-  const imgSrc = (url: string) => url.startsWith('http') ? url : `${API}${url}`
+  const imgSrc = (url: string) => {
+    if (!url) return ''
+    if (url.startsWith('http')) return url
+    const baseUrl = API.endsWith('/') ? API.slice(0, -1) : API
+    const path = url.startsWith('/') ? url : `/${url}`
+    return `${baseUrl}${path}`
+  }
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-10">

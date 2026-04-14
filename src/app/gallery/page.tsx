@@ -35,13 +35,19 @@ export default async function GalleryPage() {
               }}
             >
               {/* Cover */}
-              {album.cover ? (
-                <img
-                  src={album.cover.startsWith('http') ? album.cover : `http://127.0.0.1:8000${album.cover}`}
-                  alt={album.title}
-                  style={{ width: '100%', height: 200, objectFit: 'cover', display: 'block' }}
-                />
-              ) : (
+              {album.cover ? (() => {
+                const baseUrl = 'http://127.0.0.1:8000';
+                const imgSrc = album.cover.startsWith('http') 
+                  ? album.cover 
+                  : `${baseUrl}${album.cover.startsWith('/') ? '' : '/'}${album.cover}`;
+                return (
+                  <img
+                    src={imgSrc}
+                    alt={album.title}
+                    style={{ width: '100%', height: 200, objectFit: 'cover', display: 'block' }}
+                  />
+                );
+              })() : (
                 <div style={{ width: '100%', height: 200, background: 'var(--bg3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 48, borderBottom: '1px solid var(--border)' }}>
                   📸
                 </div>
